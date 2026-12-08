@@ -2,296 +2,21 @@
 <html>
 <head>
     <base target="_top">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 16px;
-            background-color: #f8f9fa;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .header h2 {
-            color: #673ab7;
-            margin: 0;
-            font-size: 20px;
-        }
-
-        .tabs {
-            display: flex;
-            margin-bottom: 16px;
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        .tab {
-            flex: 1;
-            padding: 12px 6px;
-            background: #f8f9fa;
-            border: none;
-            cursor: pointer;
-            font-size: 12px;
-        }
-
-        .tab.active {
-            background: #673ab7;
-            color: white;
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .section {
-            background: white;
-            padding: 16px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        .section-title {
-            font-weight: bold;
-            color: #673ab7;
-            margin-bottom: 12px;
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-        }
-
-        .section-title .icon {
-            margin-right: 8px;
-        }
-
-        .rule-item {
-            padding: 12px;
-            border: 1px solid #e0e0e0;
-            border-radius: 6px;
-            margin-bottom: 8px;
-            background: #fafafa;
-        }
-
-        .rule-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .rule-range {
-            font-weight: bold;
-            color: #673ab7;
-            font-size: 14px;
-        }
-
-        .rule-type {
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 11px;
-            font-weight: bold;
-            background: #e1bee7;
-            color: #4a148c;
-        }
-
-        .rule-details {
-            font-size: 12px;
-            color: #666;
-            margin-bottom: 4px;
-        }
-
-        .template-item {
-            padding: 12px;
-            border: 1px solid #e0e0e0;
-            border-radius: 6px;
-            margin-bottom: 8px;
-            background: #fafafa;
-        }
-
-        .template-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .template-name {
-            font-weight: bold;
-            color: #673ab7;
-            font-size: 14px;
-        }
-
-        .violation-item {
-            padding: 12px;
-            border: 1px solid #e0e0e0;
-            border-radius: 6px;
-            margin-bottom: 8px;
-            background: #ffebee;
-            border-left: 3px solid #f44336;
-        }
-
-        .violation-range {
-            font-weight: bold;
-            color: #d32f2f;
-            font-size: 14px;
-        }
-
-        .violation-details {
-            font-size: 12px;
-            color: #666;
-            margin-top: 4px;
-        }
-
-        .btn {
-            background: #673ab7;
-            color: white;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            margin: 4px 2px;
-            width: 100%;
-        }
-
-        .btn:hover {
-            background: #512da8;
-        }
-
-        .btn-small {
-            width: auto;
-            padding: 6px 12px;
-            font-size: 12px;
-        }
-
-        .btn-secondary {
-            background: #666;
-        }
-
-        .btn-secondary:hover {
-            background: #555;
-        }
-
-        .btn-danger {
-            background: #f44336;
-        }
-
-        .btn-danger:hover {
-            background: #d32f2f;
-        }
-
-        .form-group {
-            margin-bottom: 12px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 4px;
-            font-weight: bold;
-            font-size: 13px;
-        }
-
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 13px;
-            box-sizing: border-box;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .checkbox-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 4px;
-        }
-
-        .checkbox-group input[type="checkbox"] {
-            width: auto;
-        }
-
-        .loading {
-            text-align: center;
-            padding: 20px;
-            color: #666;
-        }
-
-        .success {
-            color: #28a745;
-            font-size: 13px;
-            margin-top: 8px;
-        }
-
-        .error {
-            color: #dc3545;
-            font-size: 13px;
-            margin-top: 8px;
-        }
-
-        .validation-type-info {
-            font-size: 11px;
-            color: #666;
-            margin-top: 4px;
-            padding: 4px 8px;
-            background: #f5f5f5;
-            border-radius: 4px;
-        }
-
-        .cascading-setup {
-            background: #f3e5f5;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 12px;
-        }
-
-        .audit-summary {
-            background: #fff3e0;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 12px;
-            text-align: center;
-        }
-
-        .summary-stat {
-            font-size: 18px;
-            font-weight: bold;
-            color: #f57c00;
-        }
-    </style>
+    <?!= include('styles'); ?>
 </head>
 <body>
     <div class="header">
         <h2>🛡️ RuleGuard</h2>
-        <p style="margin: 8px 0 0 0; font-size: 13px; color: #666;">
-            Advanced data validation management
-        </p>
+        <p class="subtitle">Advanced data validation management</p>
     </div>
 
     <!-- Tabs -->
     <div class="tabs">
-        <button class="tab active" onclick="showTab('rules')">Rules</button>
-        <button class="tab" onclick="showTab('templates')">Templates</button>
-        <button class="tab" onclick="showTab('create')">Create</button>
-        <button class="tab" onclick="showTab('cascading')">Cascading</button>
-        <button class="tab" onclick="showTab('audit')">Audit</button>
+        <button class="tab active" onclick="showTab('rules', this)">Rules</button>
+        <button class="tab" onclick="showTab('templates', this)">Templates</button>
+        <button class="tab" onclick="showTab('create', this)">Create</button>
+        <button class="tab" onclick="showTab('cascading', this)">Cascading</button>
+        <button class="tab" onclick="showTab('audit', this)">Audit</button>
     </div>
 
     <!-- Rules Tab -->
@@ -303,9 +28,11 @@
                 <button class="btn btn-small" onclick="loadRules()" style="margin-left: auto;">Refresh</button>
             </div>
 
-            <div id="rulesContainer" class="loading">
-                Loading validation rules...
+            <div id="rulesMessage"></div>
+            <div id="rulesContainer">
+                <div class="loading">Loading validation rules...</div>
             </div>
+            <div id="cascadesContainer"></div>
 
             <button class="btn btn-danger" onclick="clearAllRules()">Clear All Rules</button>
         </div>
@@ -320,9 +47,11 @@
                 <button class="btn btn-small" onclick="loadTemplates()" style="margin-left: auto;">Refresh</button>
             </div>
 
-            <div id="templatesContainer" class="loading">
-                Loading templates...
+            <div id="templatesContainer">
+                <div class="loading">Loading templates...</div>
             </div>
+            <button class="btn btn-secondary" id="setupTemplatesButton" onclick="setupTemplates()">Setup Templates</button>
+            <div id="setupResult"></div>
         </div>
 
         <div class="section">
@@ -339,11 +68,14 @@
             </div>
 
             <div class="form-group">
-                <label for="applyRange">Target Range:</label>
-                <input type="text" id="applyRange" placeholder="e.g., A1:A10 or B2:B100">
+                <div class="label-row">
+                    <label for="applyRange">Target Range:</label>
+                    <button class="btn-link" data-target="applyRange" onclick="useSelection(this)">Use selected cells</button>
+                </div>
+                <input type="text" id="applyRange" placeholder="e.g., A2:A100 or Sheet2!B2:B50">
             </div>
 
-            <button class="btn" onclick="applyTemplate()">Apply Template</button>
+            <button class="btn" id="applyTemplateButton" onclick="applyTemplate()">Apply Template</button>
             <div id="applyTemplateResult"></div>
         </div>
     </div>
@@ -356,39 +88,40 @@
                 Create Validation Rule
             </div>
 
-            <div class="form-row">
-                <div class="form-group">
+            <div class="form-group">
+                <div class="label-row">
                     <label for="validationRange">Range:</label>
-                    <input type="text" id="validationRange" placeholder="e.g., A1:A10">
+                    <button class="btn-link" data-target="validationRange" onclick="useSelection(this)">Use selected cells</button>
                 </div>
-                <div class="form-group">
-                    <label for="validationType">Validation Type:</label>
-                    <select id="validationType" onchange="updateValidationOptions()">
-                        <option value="">Select type...</option>
-                        <option value="list">List of Items</option>
-                        <option value="number">Number Range</option>
-                        <option value="date">Date Range</option>
-                        <option value="email">Email Format</option>
-                    </select>
-                </div>
+                <input type="text" id="validationRange" placeholder="e.g., A2:A100">
+            </div>
+
+            <div class="form-group">
+                <label for="validationType">Validation Type:</label>
+                <select id="validationType" onchange="updateValidationOptions()">
+                    <option value="">Select type...</option>
+                    <option value="list">List of Items</option>
+                    <option value="number">Number Range</option>
+                    <option value="date">Date Range</option>
+                    <option value="email">Email Format</option>
+                </select>
             </div>
 
             <div id="validationOptions">
                 <!-- Dynamic options based on validation type -->
             </div>
 
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="helpText">Help Text:</label>
-                    <input type="text" id="helpText" placeholder="Help message for users">
-                </div>
-                <div class="form-group">
-                    <label for="errorText">Error Text:</label>
-                    <input type="text" id="errorText" placeholder="Error message for invalid data">
-                </div>
+            <div class="form-group">
+                <label for="helpText">Help Text:</label>
+                <input type="text" id="helpText" placeholder="Shown when the cell is selected or input is rejected">
             </div>
 
-            <button class="btn" onclick="createValidation()">Create Validation Rule</button>
+            <div class="checkbox-group">
+                <input type="checkbox" id="ruleAllowInvalid">
+                <label for="ruleAllowInvalid">Allow invalid data (show a warning instead of rejecting)</label>
+            </div>
+
+            <button class="btn" id="createValidationButton" onclick="createValidation()">Create Validation Rule</button>
             <div id="createValidationResult"></div>
         </div>
 
@@ -403,37 +136,32 @@
                 <input type="text" id="templateName" placeholder="e.g., Priority Levels">
             </div>
 
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="templateType">Validation Type:</label>
-                    <select id="templateType">
-                        <option value="LIST_OF_ITEMS">List of Items</option>
-                        <option value="NUMBER_BETWEEN">Number Range</option>
-                        <option value="DATE_BETWEEN">Date Range</option>
-                        <option value="CUSTOM_FORMULA">Custom Formula</option>
-                        <option value="TEXT_LENGTH">Text Length</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="templateValues">Values/Criteria:</label>
-                    <input type="text" id="templateValues" placeholder="e.g., Low,Medium,High or 0,100">
-                </div>
+            <div class="form-group">
+                <label for="templateType">Validation Type:</label>
+                <select id="templateType" onchange="updateTemplateHint()">
+                    <option value="LIST_OF_ITEMS">List of Items</option>
+                    <option value="NUMBER_BETWEEN">Number Range</option>
+                    <option value="DATE_BETWEEN">Date Range</option>
+                    <option value="TEXT_LENGTH">Text Length</option>
+                    <option value="EMAIL">Email Address</option>
+                    <option value="CUSTOM_FORMULA">Custom Formula</option>
+                </select>
             </div>
 
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="templateHelpText">Help Text:</label>
-                    <input type="text" id="templateHelpText" placeholder="User guidance">
-                </div>
-                <div class="form-group">
-                    <label for="templateErrorText">Error Text:</label>
-                    <input type="text" id="templateErrorText" placeholder="Error message">
-                </div>
+            <div class="form-group">
+                <label for="templateValues">Values/Criteria:</label>
+                <input type="text" id="templateValues" placeholder="e.g., Low,Medium,High">
+                <div class="validation-type-info" id="templateHint">Items separated by commas.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="templateHelpText">Help Text:</label>
+                <input type="text" id="templateHelpText" placeholder="User guidance">
             </div>
 
             <div class="checkbox-group">
                 <input type="checkbox" id="allowInvalid">
-                <label for="allowInvalid">Allow Invalid Data</label>
+                <label for="allowInvalid">Allow Invalid Data (show a warning instead of rejecting)</label>
             </div>
 
             <div class="checkbox-group">
@@ -441,7 +169,7 @@
                 <label for="showDropdown">Show Dropdown (for lists)</label>
             </div>
 
-            <button class="btn" onclick="saveTemplate()">Save Template</button>
+            <button class="btn" id="saveTemplateButton" onclick="saveTemplate()">Save Template</button>
             <div id="saveTemplateResult"></div>
         </div>
     </div>
@@ -457,39 +185,46 @@
             <div class="cascading-setup">
                 <h4 style="margin: 0 0 8px 0; color: #673ab7;">Setup Dependent Dropdowns</h4>
                 <p style="margin: 0; font-size: 12px; color: #666;">
-                    Create dropdowns where the second list depends on the first selection.
+                    The child list on each row offers only the values that belong to the parent value on that row,
+                    using two columns of the <strong>Cascading Data</strong> sheet (Setup Templates creates it with example rows
+                    you can replace). The child choices update whenever a parent cell changes.
                 </p>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
-                    <label for="parentRange">Parent Range:</label>
-                    <input type="text" id="parentRange" placeholder="e.g., A2:A10">
+                    <div class="label-row">
+                        <label for="parentRange">Parent Range:</label>
+                    </div>
+                    <input type="text" id="parentRange" placeholder="e.g., A2:A100">
+                    <button class="btn-link" data-target="parentRange" onclick="useSelection(this)">Use selected cells</button>
                 </div>
                 <div class="form-group">
-                    <label for="childRange">Child Range:</label>
-                    <input type="text" id="childRange" placeholder="e.g., B2:B10">
+                    <div class="label-row">
+                        <label for="childRange">Child Range:</label>
+                    </div>
+                    <input type="text" id="childRange" placeholder="e.g., B2:B100">
+                    <button class="btn-link" data-target="childRange" onclick="useSelection(this)">Use selected cells</button>
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group">
-                    <label for="parentColumn">Parent Column (Data):</label>
+                    <label for="parentColumn">Parent list (data column):</label>
                     <select id="parentColumn">
-                        <option value="1">Column 1 (Countries)</option>
-                        <option value="3">Column 3 (Departments)</option>
+                        <option value="">Loading...</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="childColumn">Child Column (Data):</label>
+                    <label for="childColumn">Child list (data column):</label>
                     <select id="childColumn">
-                        <option value="2">Column 2 (Cities)</option>
-                        <option value="4">Column 4 (Positions)</option>
+                        <option value="">Loading...</option>
                     </select>
                 </div>
             </div>
+            <div id="cascadingColumnsMessage"></div>
 
-            <button class="btn" onclick="createCascading()">Create Cascading Dropdown</button>
+            <button class="btn" id="createCascadingButton" onclick="createCascading()">Create Cascading Dropdown</button>
             <div id="cascadingResult"></div>
         </div>
 
@@ -500,11 +235,14 @@
             </div>
 
             <div class="form-group">
-                <label for="uniqueRange">Source Range:</label>
+                <div class="label-row">
+                    <label for="uniqueRange">Source Range:</label>
+                    <button class="btn-link" data-target="uniqueRange" onclick="useSelection(this)">Use selected cells</button>
+                </div>
                 <input type="text" id="uniqueRange" placeholder="e.g., A:A or C1:C100">
             </div>
 
-            <button class="btn btn-secondary" onclick="getUniqueValues()">Get Unique Values</button>
+            <button class="btn btn-secondary" id="uniqueValuesButton" onclick="getUniqueValues()">Get Unique Values</button>
             <div id="uniqueValuesResult"></div>
         </div>
     </div>
@@ -516,13 +254,19 @@
                 <span class="icon">🔍</span>
                 Validation Audit
             </div>
+            <p class="muted" style="margin-top: 0;">
+                Checks every filled cell of the current sheet against its validation rule, including rules that
+                only show a warning. Rules based on custom formulas cannot be checked by a script and are counted separately.
+            </p>
 
             <div class="audit-summary" id="auditSummary" style="display: none;">
                 <div class="summary-stat" id="violationCount">0</div>
                 <div style="font-size: 12px; color: #666;">Validation Violations Found</div>
+                <div class="muted" id="auditCounts" style="margin-top: 4px;"></div>
             </div>
 
-            <button class="btn" onclick="runAudit()">Run Validation Audit</button>
+            <button class="btn" id="auditButton" onclick="runAudit()">Run Validation Audit</button>
+            <button class="btn btn-secondary" id="auditReportButton" onclick="saveAuditReport()">Save Audit Report to a Sheet</button>
             <div id="auditResult"></div>
         </div>
 
@@ -532,20 +276,25 @@
                 Violation Details
             </div>
 
-            <div id="violationsContainer" style="display: none;">
-                <!-- Violations will be displayed here -->
+            <div id="violationsContainer">
+                <div class="empty">Run the audit to see violations.</div>
             </div>
         </div>
     </div>
 
     <script>
+        const TEMPLATE_HINTS = {
+            LIST_OF_ITEMS: ['e.g., Low,Medium,High', 'Items separated by commas.'],
+            NUMBER_BETWEEN: ['e.g., 0,100', 'Minimum and maximum, separated by a comma.'],
+            DATE_BETWEEN: ['e.g., 2025-01-01,2025-12-31', 'Start and end date (YYYY-MM-DD), separated by a comma.'],
+            TEXT_LENGTH: ['e.g., 1,100', 'Minimum and maximum number of characters.'],
+            EMAIL: ['No values needed', 'Accepts valid email addresses.'],
+            CUSTOM_FORMULA: ['e.g., =ISNUMBER({cell})', 'A formula that must be TRUE; {cell} stands for the first cell of the range the template is applied to.']
+        };
+
         let templates = [];
         let currentRules = [];
-
-        function escapeHtml(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-
-        // Encode a value for safe use inside an inline onclick='fn(decodeURIComponent("..."))' argument
-        function jsArg(v) { return encodeURIComponent(String(v == null ? '' : v)).replace(/'/g, '%27'); }
+        let uniqueValues = [];
 
         // Initialize the sidebar
         document.addEventListener('DOMContentLoaded', function() {
@@ -554,90 +303,116 @@
         });
 
         // Tab management
-        function showTab(tabName) {
-            // Hide all tabs
-            const tabs = document.querySelectorAll('.tab-content');
-            tabs.forEach(tab => tab.classList.remove('active'));
+        function showTab(tabName, button) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(btn => btn.classList.remove('active'));
 
-            const tabButtons = document.querySelectorAll('.tab');
-            tabButtons.forEach(btn => btn.classList.remove('active'));
-
-            // Show selected tab
             document.getElementById(tabName + '-tab').classList.add('active');
-            event.target.classList.add('active');
+            if (button) button.classList.add('active');
 
             if (tabName === 'templates') {
                 loadTemplates();
             } else if (tabName === 'rules') {
                 loadRules();
+            } else if (tabName === 'cascading') {
+                loadCascadingColumns();
             }
         }
 
         // Load current validation rules
         function loadRules() {
-            document.getElementById('rulesContainer').innerHTML = '<div class="loading">Loading validation rules...</div>';
+            setMessage('rulesContainer', 'Loading validation rules...', 'loading');
+            document.getElementById('cascadesContainer').innerHTML = '';
 
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        currentRules = result.rules;
-                        displayRules(result.rules, result.sheetName);
-                    } else {
-                        showError('rulesContainer', result.error);
+                    if (!result || !result.success) {
+                        setMessage('rulesContainer', result ? result.error : 'No data was returned. Please try again.', 'error');
+                        return;
                     }
+                    currentRules = result.rules;
+                    displayRules(result);
                 })
                 .withFailureHandler(function(error) {
-                    showError('rulesContainer', error.toString());
+                    setMessage('rulesContainer', errorText(error), 'error');
                 })
                 .getValidationRules();
         }
 
-        function displayRules(rules, sheetName) {
+        function displayRules(result) {
             const container = document.getElementById('rulesContainer');
+            const sheetName = escapeHtml(result.sheetName);
 
-            if (rules.length === 0) {
-                container.innerHTML = `<div style="text-align: center; color: #666; padding: 20px;">No validation rules found in "${escapeHtml(sheetName)}". Create rules to get started.</div>`;
+            if (result.rules.length === 0) {
+                container.innerHTML = '<div class="empty">No validation rules found in "' + sheetName + '". Create rules to get started.</div>';
+            } else {
+                let html = '<div style="margin-bottom: 12px; font-weight: bold; color: #673ab7;">Sheet: ' + sheetName +
+                    ' (' + result.rules.length + ' rule group' + (result.rules.length === 1 ? '' : 's') + ')</div>';
+                result.rules.forEach(function(rule) {
+                    html += `
+                        <div class="rule-item">
+                            <div class="rule-header">
+                                <span class="rule-range">${escapeHtml(rule.range)}</span>
+                                <span class="rule-type">${escapeHtml(rule.label)}</span>
+                            </div>
+                            <div class="rule-details">
+                                ${escapeHtml(rule.description)}<br>
+                                ${rule.helpText ? '<strong>Help:</strong> ' + escapeHtml(rule.helpText) + '<br>' : ''}
+                                <strong>Invalid data:</strong> ${rule.allowInvalid ? 'shows a warning' : 'rejected'} ·
+                                ${escapeHtml(rule.cells)} cell${rule.cells === 1 ? '' : 's'}
+                            </div>
+                            <button class="btn btn-small btn-danger" data-range="${escapeHtml(rule.range)}" onclick="onRemoveRule(this)">Remove</button>
+                        </div>
+                    `;
+                });
+                if (result.truncated) {
+                    html += '<div class="muted">Only the first ' + escapeHtml(result.scannedRows) + ' rows were scanned because the sheet is very large.</div>';
+                }
+                container.innerHTML = html;
+            }
+            displayCascades(result.cascades || []);
+        }
+
+        function displayCascades(cascades) {
+            const container = document.getElementById('cascadesContainer');
+            if (!cascades.length) {
+                container.innerHTML = '';
                 return;
             }
-
-            let html = `<div style="margin-bottom: 12px; font-weight: bold; color: #673ab7;">Sheet: ${escapeHtml(sheetName)}</div>`;
-
-            rules.forEach((rule, index) => {
+            let html = '<div class="subsection-title">Dependent dropdowns on this sheet</div>';
+            cascades.forEach(function(cascade) {
                 html += `
                     <div class="rule-item">
-                        <div class="rule-header">
-                            <span class="rule-range">${escapeHtml(rule.range)}</span>
-                            <span class="rule-type">${escapeHtml(rule.type)}</span>
-                        </div>
                         <div class="rule-details">
-                            ${rule.helpText ? `<strong>Help:</strong> ${escapeHtml(rule.helpText)}<br>` : ''}
-                            ${rule.errorText ? `<strong>Error:</strong> ${escapeHtml(rule.errorText)}<br>` : ''}
-                            <strong>Allow Invalid:</strong> ${rule.allowInvalid ? 'Yes' : 'No'}
+                            <strong>${escapeHtml(cascade.parentRange)}</strong> (${escapeHtml(cascade.parentHeader)}) →
+                            <strong>${escapeHtml(cascade.childRange)}</strong> (${escapeHtml(cascade.childHeader)})<br>
+                            Data: ${escapeHtml(cascade.source)} sheet
                         </div>
-                        <button class="btn btn-small btn-danger" onclick="removeValidation(decodeURIComponent('${jsArg(rule.range)}'))">Remove</button>
+                        <button class="btn btn-small btn-danger" data-cascade-id="${escapeHtml(cascade.id)}" onclick="onRemoveCascade(this)">Remove</button>
                     </div>
                 `;
             });
-
             container.innerHTML = html;
         }
 
         // Load validation templates
         function loadTemplates() {
-            document.getElementById('templatesContainer').innerHTML = '<div class="loading">Loading templates...</div>';
+            setMessage('templatesContainer', 'Loading templates...', 'loading');
 
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        templates = result.templates;
-                        displayTemplates(result.templates);
+                    if (!result || !result.success) {
+                        templates = [];
                         populateTemplateSelect();
-                    } else {
-                        showError('templatesContainer', result.error);
+                        setMessage('templatesContainer', result ? result.error : 'No data was returned. Please try again.', 'error');
+                        return;
                     }
+                    templates = result.templates;
+                    displayTemplates(result.templates);
+                    populateTemplateSelect();
                 })
                 .withFailureHandler(function(error) {
-                    showError('templatesContainer', error.toString());
+                    setMessage('templatesContainer', errorText(error), 'error');
                 })
                 .getValidationTemplates();
         }
@@ -646,23 +421,23 @@
             const container = document.getElementById('templatesContainer');
 
             if (templateList.length === 0) {
-                container.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">No templates yet. Create templates to reuse validation rules.</div>';
+                container.innerHTML = '<div class="empty">No templates yet. Save a rule as a template on the Create tab.</div>';
                 return;
             }
 
             let html = '';
-            templateList.forEach(template => {
+            templateList.forEach(function(template) {
                 html += `
                     <div class="template-item">
                         <div class="template-header">
-                            <span class="template-name">${escapeHtml(template['Template Name'])}</span>
-                            <span class="rule-type">${escapeHtml(template['Validation Type'])}</span>
+                            <span class="template-name">${escapeHtml(template.name)}</span>
+                            <span class="rule-type">${escapeHtml(template.typeLabel)}</span>
                         </div>
                         <div class="rule-details">
-                            <strong>Values:</strong> ${escapeHtml(template.Values)}<br>
-                            ${template['Help Text'] ? `<strong>Help:</strong> ${escapeHtml(template['Help Text'])}<br>` : ''}
-                            ${template['Error Text'] ? `<strong>Error:</strong> ${escapeHtml(template['Error Text'])}<br>` : ''}
-                            <strong>Created:</strong> ${escapeHtml(new Date(template['Created Date']).toLocaleDateString())}
+                            ${template.values ? '<strong>Values:</strong> ' + escapeHtml(template.values) + '<br>' : ''}
+                            ${template.helpText ? '<strong>Help:</strong> ' + escapeHtml(template.helpText) + '<br>' : ''}
+                            <strong>Invalid data:</strong> ${template.allowInvalid ? 'shows a warning' : 'rejected'}<br>
+                            <span class="muted">${escapeHtml(template.id)}${template.created ? ' · created ' + escapeHtml(template.created) : ''}</span>
                         </div>
                     </div>
                 `;
@@ -673,12 +448,47 @@
 
         function populateTemplateSelect() {
             const select = document.getElementById('applyTemplateSelect');
-            select.innerHTML = '<option value="">Choose template...</option>';
+            const current = select.value;
+            select.innerHTML = '';
+            select.add(new Option(templates.length ? 'Choose template...' : 'No templates yet', ''));
 
-            templates.forEach(template => {
-                const option = new Option(template['Template Name'], template['Template ID']);
-                select.add(option);
+            templates.forEach(function(template) {
+                select.add(new Option(template.name + ' (' + template.typeLabel + ')', template.id));
             });
+            if (templates.some(function(template) { return template.id === current; })) select.value = current;
+        }
+
+        // Create the template and cascading data sheets
+        function setupTemplates() {
+            setBusy('setupTemplatesButton', true, 'Setting up...');
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    setBusy('setupTemplatesButton', false);
+                    if (!result || !result.success) {
+                        setMessage('setupResult', result ? result.error : 'Setup did not return a result.', 'error');
+                        return;
+                    }
+                    flashMessage('setupResult', result.message, 'success', 10000);
+                    loadTemplates();
+                })
+                .withFailureHandler(function(error) {
+                    setBusy('setupTemplatesButton', false);
+                    setMessage('setupResult', errorText(error), 'error');
+                })
+                .setupTemplates();
+        }
+
+        // Fill a range field with the current selection
+        function useSelection(button) {
+            const input = document.getElementById(button.getAttribute('data-target'));
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    if (result && result.success) input.value = result.range;
+                })
+                .withFailureHandler(function(error) {
+                    input.placeholder = errorText(error);
+                })
+                .getSelectedRange();
         }
 
         // Update validation options based on type
@@ -741,75 +551,83 @@
             container.innerHTML = html;
         }
 
+        function updateTemplateHint() {
+            const hint = TEMPLATE_HINTS[document.getElementById('templateType').value] || TEMPLATE_HINTS.LIST_OF_ITEMS;
+            document.getElementById('templateValues').placeholder = hint[0];
+            document.getElementById('templateHint').textContent = hint[1];
+        }
+
         // Create validation rule
         function createValidation() {
             const type = document.getElementById('validationType').value;
-            const range = document.getElementById('validationRange').value;
-            const helpText = document.getElementById('helpText').value;
-            const errorText = document.getElementById('errorText').value;
+            const range = document.getElementById('validationRange').value.trim();
 
             if (!type || !range) {
-                showError('createValidationResult', 'Please select validation type and enter range');
+                setMessage('createValidationResult', 'Please select a validation type and enter a range.', 'error');
                 return;
             }
 
-            let options = {
-                helpText: helpText,
-                errorText: errorText
+            const options = {
+                helpText: document.getElementById('helpText').value.trim(),
+                allowInvalid: document.getElementById('ruleAllowInvalid').checked
             };
 
             switch (type) {
-                case 'list':
+                case 'list': {
                     const listValues = document.getElementById('listValues').value;
-                    if (!listValues) {
-                        showError('createValidationResult', 'Please enter list values');
+                    if (!listValues.trim()) {
+                        setMessage('createValidationResult', 'Please enter list values.', 'error');
                         return;
                     }
-                    options.values = listValues.split(',').map(v => v.trim());
+                    options.values = listValues.split(',').map(value => value.trim()).filter(value => value);
                     break;
-
-                case 'number':
+                }
+                case 'number': {
                     const minValue = parseFloat(document.getElementById('minValue').value);
                     const maxValue = parseFloat(document.getElementById('maxValue').value);
                     if (isNaN(minValue) || isNaN(maxValue)) {
-                        showError('createValidationResult', 'Please enter valid min and max values');
+                        setMessage('createValidationResult', 'Please enter valid min and max values.', 'error');
                         return;
                     }
                     options.min = minValue;
                     options.max = maxValue;
                     break;
-
-                case 'date':
+                }
+                case 'date': {
                     const startDate = document.getElementById('startDate').value;
                     const endDate = document.getElementById('endDate').value;
                     if (!startDate || !endDate) {
-                        showError('createValidationResult', 'Please enter start and end dates');
+                        setMessage('createValidationResult', 'Please enter start and end dates.', 'error');
                         return;
                     }
                     options.startDate = startDate;
                     options.endDate = endDate;
                     break;
+                }
             }
 
-            document.getElementById('createValidationResult').innerHTML = '<div class="loading">Creating validation...</div>';
+            setBusy('createValidationButton', true, 'Creating...');
+            setMessage('createValidationResult', 'Creating validation...', 'loading');
 
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        showSuccess('createValidationResult', result.message);
-                        // Clear form
-                        document.getElementById('validationRange').value = '';
-                        document.getElementById('validationType').value = '';
-                        document.getElementById('validationOptions').innerHTML = '';
-                        document.getElementById('helpText').value = '';
-                        document.getElementById('errorText').value = '';
-                        loadRules();
-                    } else {
-                        showError('createValidationResult', result.error);
+                    setBusy('createValidationButton', false);
+                    if (!result || !result.success) {
+                        setMessage('createValidationResult', result ? result.error : 'The rule could not be created.', 'error');
+                        return;
                     }
+                    flashMessage('createValidationResult', result.message, 'success');
+                    // Clear form
+                    document.getElementById('validationRange').value = '';
+                    document.getElementById('validationType').value = '';
+                    document.getElementById('validationOptions').innerHTML = '';
+                    document.getElementById('helpText').value = '';
+                    document.getElementById('ruleAllowInvalid').checked = false;
+                    loadRules();
                 })
                 .withFailureHandler(function(error) {
-                    showError('createValidationResult', error.toString());
+                    setBusy('createValidationButton', false);
+                    setMessage('createValidationResult', errorText(error), 'error');
                 })
                 .createSimpleValidation(range, type, options);
         }
@@ -817,41 +635,41 @@
         // Save template
         function saveTemplate() {
             const templateData = {
-                name: document.getElementById('templateName').value,
+                name: document.getElementById('templateName').value.trim(),
                 validationType: document.getElementById('templateType').value,
-                criteria: document.getElementById('templateType').value,
-                values: document.getElementById('templateValues').value,
+                values: document.getElementById('templateValues').value.trim(),
                 allowInvalid: document.getElementById('allowInvalid').checked,
                 showDropdown: document.getElementById('showDropdown').checked,
-                helpText: document.getElementById('templateHelpText').value,
-                errorText: document.getElementById('templateErrorText').value
+                helpText: document.getElementById('templateHelpText').value.trim()
             };
 
-            if (!templateData.name || !templateData.values) {
-                showError('saveTemplateResult', 'Please enter template name and values');
+            if (!templateData.name || (!templateData.values && templateData.validationType !== 'EMAIL')) {
+                setMessage('saveTemplateResult', 'Please enter a template name and its values.', 'error');
                 return;
             }
 
-            document.getElementById('saveTemplateResult').innerHTML = '<div class="loading">Saving template...</div>';
+            setBusy('saveTemplateButton', true, 'Saving...');
+            setMessage('saveTemplateResult', 'Saving template...', 'loading');
 
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        showSuccess('saveTemplateResult', result.message);
-                        // Clear form
-                        document.getElementById('templateName').value = '';
-                        document.getElementById('templateValues').value = '';
-                        document.getElementById('templateHelpText').value = '';
-                        document.getElementById('templateErrorText').value = '';
-                        document.getElementById('allowInvalid').checked = false;
-                        document.getElementById('showDropdown').checked = true;
-                        loadTemplates();
-                    } else {
-                        showError('saveTemplateResult', result.error);
+                    setBusy('saveTemplateButton', false);
+                    if (!result || !result.success) {
+                        setMessage('saveTemplateResult', result ? result.error : 'The template could not be saved.', 'error');
+                        return;
                     }
+                    flashMessage('saveTemplateResult', result.message, 'success');
+                    // Clear form
+                    document.getElementById('templateName').value = '';
+                    document.getElementById('templateValues').value = '';
+                    document.getElementById('templateHelpText').value = '';
+                    document.getElementById('allowInvalid').checked = false;
+                    document.getElementById('showDropdown').checked = true;
+                    loadTemplates();
                 })
                 .withFailureHandler(function(error) {
-                    showError('saveTemplateResult', error.toString());
+                    setBusy('saveTemplateButton', false);
+                    setMessage('saveTemplateResult', errorText(error), 'error');
                 })
                 .createValidationTemplate(templateData);
         }
@@ -859,197 +677,326 @@
         // Apply template
         function applyTemplate() {
             const templateId = document.getElementById('applyTemplateSelect').value;
-            const range = document.getElementById('applyRange').value;
+            const range = document.getElementById('applyRange').value.trim();
 
             if (!templateId || !range) {
-                showError('applyTemplateResult', 'Please select template and enter range');
+                setMessage('applyTemplateResult', 'Please select a template and enter a range.', 'error');
                 return;
             }
 
-            document.getElementById('applyTemplateResult').innerHTML = '<div class="loading">Applying template...</div>';
+            setBusy('applyTemplateButton', true, 'Applying...');
+            setMessage('applyTemplateResult', 'Applying template...', 'loading');
 
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        showSuccess('applyTemplateResult', result.message);
-                        document.getElementById('applyRange').value = '';
-                        loadRules();
-                    } else {
-                        showError('applyTemplateResult', result.error);
+                    setBusy('applyTemplateButton', false);
+                    if (!result || !result.success) {
+                        setMessage('applyTemplateResult', result ? result.error : 'The template could not be applied.', 'error');
+                        return;
                     }
+                    flashMessage('applyTemplateResult', result.message, 'success');
+                    document.getElementById('applyRange').value = '';
+                    loadRules();
                 })
                 .withFailureHandler(function(error) {
-                    showError('applyTemplateResult', error.toString());
+                    setBusy('applyTemplateButton', false);
+                    setMessage('applyTemplateResult', errorText(error), 'error');
                 })
                 .applyValidationTemplate(templateId, range);
         }
 
+        // Columns of the Cascading Data sheet
+        function loadCascadingColumns() {
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    const parentSelect = document.getElementById('parentColumn');
+                    const childSelect = document.getElementById('childColumn');
+                    parentSelect.innerHTML = '';
+                    childSelect.innerHTML = '';
+                    if (!result || !result.success) {
+                        parentSelect.add(new Option('No data columns', ''));
+                        childSelect.add(new Option('No data columns', ''));
+                        setMessage('cascadingColumnsMessage', result ? result.error : 'Could not read the Cascading Data sheet.', 'error');
+                        return;
+                    }
+                    setMessage('cascadingColumnsMessage', '');
+                    result.columns.forEach(function(column) {
+                        const label = column.letter + ': ' + column.name;
+                        parentSelect.add(new Option(label, column.index));
+                        childSelect.add(new Option(label, column.index));
+                    });
+                    if (result.columns.length > 1) childSelect.selectedIndex = 1;
+                })
+                .withFailureHandler(function(error) {
+                    setMessage('cascadingColumnsMessage', errorText(error), 'error');
+                })
+                .getCascadingColumns();
+        }
+
         // Create cascading dropdown
         function createCascading() {
-            const parentRange = document.getElementById('parentRange').value;
-            const childRange = document.getElementById('childRange').value;
-            const parentColumn = parseInt(document.getElementById('parentColumn').value);
-            const childColumn = parseInt(document.getElementById('childColumn').value);
+            const parentRange = document.getElementById('parentRange').value.trim();
+            const childRange = document.getElementById('childRange').value.trim();
+            const parentColumn = parseInt(document.getElementById('parentColumn').value, 10);
+            const childColumn = parseInt(document.getElementById('childColumn').value, 10);
 
             if (!parentRange || !childRange) {
-                showError('cascadingResult', 'Please enter both parent and child ranges');
+                setMessage('cascadingResult', 'Please enter both parent and child ranges.', 'error');
+                return;
+            }
+            if (!parentColumn || !childColumn) {
+                setMessage('cascadingResult', 'Please choose the parent and child data columns.', 'error');
                 return;
             }
 
-            document.getElementById('cascadingResult').innerHTML = '<div class="loading">Creating cascading dropdown...</div>';
+            setBusy('createCascadingButton', true, 'Creating...');
+            setMessage('cascadingResult', 'Creating cascading dropdown...', 'loading');
 
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        showSuccess('cascadingResult', result.message);
-                        document.getElementById('parentRange').value = '';
-                        document.getElementById('childRange').value = '';
-                        loadRules();
-                    } else {
-                        showError('cascadingResult', result.error);
+                    setBusy('createCascadingButton', false);
+                    if (!result || !result.success) {
+                        setMessage('cascadingResult', result ? result.error : 'The dropdown could not be created.', 'error');
+                        return;
                     }
+                    setMessage('cascadingResult', result.message, 'success');
+                    document.getElementById('parentRange').value = '';
+                    document.getElementById('childRange').value = '';
+                    loadRules();
                 })
                 .withFailureHandler(function(error) {
-                    showError('cascadingResult', error.toString());
+                    setBusy('createCascadingButton', false);
+                    setMessage('cascadingResult', errorText(error), 'error');
                 })
                 .createCascadingDropdown(parentRange, childRange, parentColumn, childColumn);
         }
 
         // Get unique values
         function getUniqueValues() {
-            const range = document.getElementById('uniqueRange').value;
+            const range = document.getElementById('uniqueRange').value.trim();
 
             if (!range) {
-                showError('uniqueValuesResult', 'Please enter a range');
+                setMessage('uniqueValuesResult', 'Please enter a range.', 'error');
                 return;
             }
 
+            setBusy('uniqueValuesButton', true, 'Reading...');
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        const values = result.values;
-                        let message = `Found ${values.length} unique values:\n${values.slice(0, 20).join(', ')}`;
-                        if (values.length > 20) {
-                            message += `\n... and ${values.length - 20} more`;
-                        }
-                        showSuccess('uniqueValuesResult', message);
-                    } else {
-                        showError('uniqueValuesResult', result.error);
+                    setBusy('uniqueValuesButton', false);
+                    if (!result || !result.success) {
+                        setMessage('uniqueValuesResult', result ? result.error : 'No values were returned.', 'error');
+                        return;
                     }
+                    uniqueValues = result.values;
+                    const container = document.getElementById('uniqueValuesResult');
+                    if (!uniqueValues.length) {
+                        setMessage('uniqueValuesResult', 'No values found in ' + result.range + '.', 'muted');
+                        return;
+                    }
+                    let html = '<div class="success">Found ' + uniqueValues.length + ' unique value' + (uniqueValues.length === 1 ? '' : 's') +
+                        ' in ' + escapeHtml(result.range) + ':</div><div class="value-list">' +
+                        escapeHtml(uniqueValues.slice(0, 50).join(', ')) +
+                        (uniqueValues.length > 50 ? ' ... and ' + (uniqueValues.length - 50) + ' more' : '') + '</div>' +
+                        '<button class="btn btn-small" onclick="useUniqueValuesForList()">Use these values in a new list rule</button>';
+                    container.innerHTML = html;
                 })
                 .withFailureHandler(function(error) {
-                    showError('uniqueValuesResult', error.toString());
+                    setBusy('uniqueValuesButton', false);
+                    setMessage('uniqueValuesResult', errorText(error), 'error');
                 })
                 .getUniqueValues(range);
         }
 
+        function useUniqueValuesForList() {
+            showTab('create', document.querySelectorAll('.tab')[2]);
+            document.getElementById('validationType').value = 'list';
+            updateValidationOptions();
+            document.getElementById('listValues').value = uniqueValues.join(', ');
+        }
+
         // Run validation audit
         function runAudit() {
-            document.getElementById('auditResult').innerHTML = '<div class="loading">Running validation audit...</div>';
+            setBusy('auditButton', true, 'Auditing...');
+            setMessage('auditResult', 'Running validation audit...', 'loading');
 
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        displayAuditResults(result.violations, result.sheetName);
-                    } else {
-                        showError('auditResult', result.error);
+                    setBusy('auditButton', false);
+                    if (!result || !result.success) {
+                        setMessage('auditResult', result ? result.error : 'The audit did not return a result.', 'error');
+                        return;
                     }
+                    setMessage('auditResult', '');
+                    displayAuditResults(result);
                 })
                 .withFailureHandler(function(error) {
-                    showError('auditResult', error.toString());
+                    setBusy('auditButton', false);
+                    setMessage('auditResult', errorText(error), 'error');
                 })
                 .auditValidation();
         }
 
-        function displayAuditResults(violations, sheetName) {
-            document.getElementById('auditResult').innerHTML = '';
+        function displayAuditResults(result) {
+            const violations = result.violations;
+            document.getElementById('violationCount').textContent = String(result.violationCount);
+            document.getElementById('auditCounts').textContent = result.checkedCells + ' cell(s) checked in "' + result.sheetName + '"' +
+                (result.uncheckedCells ? ', ' + result.uncheckedCells + ' with custom formula rules not checked' : '');
+            document.getElementById('auditSummary').style.display = 'block';
 
-            // Show summary
-            const summary = document.getElementById('auditSummary');
-            document.getElementById('violationCount').textContent = violations.length;
-            summary.style.display = 'block';
-
-            // Show violations
             const container = document.getElementById('violationsContainer');
-
+            if (result.ruleCells === 0) {
+                container.innerHTML = '<div class="empty">"' + escapeHtml(result.sheetName) + '" has no validation rules on its filled cells.</div>';
+                return;
+            }
             if (violations.length === 0) {
-                container.innerHTML = '<div style="text-align: center; color: #4caf50; padding: 20px; background: #e8f5e8; border-radius: 6px;">✅ No validation violations found! All data is compliant.</div>';
-                container.style.display = 'block';
+                container.innerHTML = '<div class="compliant">✅ No validation violations found! All checked data is compliant.</div>';
                 return;
             }
 
-            let html = `<div style="margin-bottom: 12px; font-weight: bold; color: #d32f2f;">Found ${violations.length} violations in "${escapeHtml(sheetName)}":</div>`;
-
-            violations.forEach((violation, index) => {
+            let html = '<div style="margin-bottom: 12px; font-weight: bold; color: #d32f2f;">Found ' + escapeHtml(result.violationCount) +
+                ' violation(s) in "' + escapeHtml(result.sheetName) + '":</div>';
+            violations.forEach(function(violation) {
                 html += `
                     <div class="violation-item">
-                        <div class="violation-range">${escapeHtml(violation.range)}</div>
+                        <div class="violation-range">${escapeHtml(violation.cell)}</div>
                         <div class="violation-details">
                             <strong>Current Value:</strong> ${escapeHtml(violation.value)}<br>
-                            <strong>Expected:</strong> ${escapeHtml(violation.expected)}<br>
-                            ${violation.errorText ? `<strong>Error:</strong> ${escapeHtml(violation.errorText)}` : ''}
+                            <strong>Rule:</strong> ${escapeHtml(violation.rule)}<br>
+                            <strong>Expected:</strong> ${escapeHtml(violation.expected)}
                         </div>
                     </div>
                 `;
             });
-
+            if (result.violationCount > violations.length) {
+                html += '<div class="muted">Showing the first ' + violations.length + '. Save the audit report to see all of them.</div>';
+            }
             container.innerHTML = html;
-            container.style.display = 'block';
+        }
+
+        function saveAuditReport() {
+            setBusy('auditReportButton', true, 'Saving...');
+            setMessage('auditResult', 'Writing the audit report...', 'loading');
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    setBusy('auditReportButton', false);
+                    if (!result || !result.success) {
+                        setMessage('auditResult', result ? result.error : 'The report could not be written.', 'error');
+                        return;
+                    }
+                    setMessage('auditResult', result.message, 'success');
+                })
+                .withFailureHandler(function(error) {
+                    setBusy('auditReportButton', false);
+                    setMessage('auditResult', errorText(error), 'error');
+                })
+                .writeAuditReport();
+        }
+
+        function onRemoveRule(button) {
+            removeValidation(button.getAttribute('data-range'));
         }
 
         // Remove validation
         function removeValidation(range) {
+            setMessage('rulesMessage', 'Removing...', 'loading');
             google.script.run
                 .withSuccessHandler(function(result) {
-                    if (result.success) {
-                        showSuccess('rulesContainer', result.message);
-                        loadRules();
-                    } else {
-                        alert('Error removing validation: ' + result.error);
+                    if (!result || !result.success) {
+                        setMessage('rulesMessage', 'Error removing validation: ' + (result ? result.error : 'no response'), 'error');
+                        return;
                     }
+                    flashMessage('rulesMessage', result.message, 'success');
+                    loadRules();
                 })
                 .withFailureHandler(function(error) {
-                    alert('Error removing validation: ' + error.toString());
+                    setMessage('rulesMessage', 'Error removing validation: ' + errorText(error), 'error');
                 })
                 .removeValidation(range);
         }
 
+        function onRemoveCascade(button) {
+            setMessage('rulesMessage', 'Removing...', 'loading');
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    if (!result || !result.success) {
+                        setMessage('rulesMessage', 'Error removing the dependent dropdown: ' + (result ? result.error : 'no response'), 'error');
+                        return;
+                    }
+                    flashMessage('rulesMessage', result.message, 'success');
+                    loadRules();
+                })
+                .withFailureHandler(function(error) {
+                    setMessage('rulesMessage', 'Error removing the dependent dropdown: ' + errorText(error), 'error');
+                })
+                .removeCascade(button.getAttribute('data-cascade-id'));
+        }
+
         // Clear all rules
         function clearAllRules() {
-            if (confirm('Are you sure you want to remove ALL validation rules from the current sheet?')) {
-                google.script.run
-                    .withSuccessHandler(function(result) {
-                        if (result.success) {
-                            showSuccess('rulesContainer', result.message);
-                            loadRules();
-                        } else {
-                            alert('Error clearing rules: ' + result.error);
-                        }
-                    })
-                    .withFailureHandler(function(error) {
-                        alert('Error clearing rules: ' + error.toString());
-                    })
-                    .clearAllRules();
-            }
+            if (!confirm('Are you sure you want to remove ALL validation rules (including dependent dropdowns) from the current sheet?')) return;
+            setMessage('rulesMessage', 'Clearing...', 'loading');
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    if (!result || !result.success) {
+                        setMessage('rulesMessage', 'Error clearing rules: ' + (result ? result.error : 'no response'), 'error');
+                        return;
+                    }
+                    flashMessage('rulesMessage', result.message, 'success');
+                    loadRules();
+                })
+                .withFailureHandler(function(error) {
+                    setMessage('rulesMessage', 'Error clearing rules: ' + errorText(error), 'error');
+                })
+                .clearAllRules();
         }
 
         // Utility functions
-        function showSuccess(elementId, message) {
-            const element = document.getElementById(elementId);
-            const successDiv = document.createElement('div');
-            successDiv.className = 'success';
-            successDiv.textContent = message;
-            element.appendChild(successDiv);
-            setTimeout(() => successDiv.remove(), 3000);
+        function escapeHtml(value) {
+            return String(value === null || value === undefined ? '' : value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
-        function showError(elementId, error) {
+        function errorText(error) {
+            if (!error) return 'Something went wrong. Please try again.';
+            return error.message || String(error);
+        }
+
+        // Replaces the element's content with one message (persistent until replaced).
+        function setMessage(elementId, text, type) {
             const element = document.getElementById(elementId);
-            const errorDiv = document.createElement('div');
-            errorDiv.className = 'error';
-            errorDiv.textContent = typeof error === 'string' ? error : error.message || error.toString();
-            element.appendChild(errorDiv);
-            setTimeout(() => errorDiv.remove(), 5000);
+            element.innerHTML = '';
+            if (!text) return;
+            const messageDiv = document.createElement('div');
+            messageDiv.className = type || 'muted';
+            messageDiv.textContent = text;
+            element.appendChild(messageDiv);
+        }
+
+        // Shows a message that disappears after a few seconds.
+        function flashMessage(elementId, text, type, milliseconds) {
+            setMessage(elementId, text, type);
+            const element = document.getElementById(elementId);
+            const shown = element.firstChild;
+            setTimeout(function() {
+                if (element.firstChild === shown) element.innerHTML = '';
+            }, milliseconds || 5000);
+        }
+
+        function setBusy(buttonId, busy, busyLabel) {
+            const button = document.getElementById(buttonId);
+            if (busy) {
+                button.setAttribute('data-label', button.textContent);
+                button.textContent = busyLabel;
+                button.disabled = true;
+            } else {
+                button.textContent = button.getAttribute('data-label') || button.textContent;
+                button.disabled = false;
+            }
         }
     </script>
 </body>

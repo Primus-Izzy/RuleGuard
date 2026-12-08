@@ -1,68 +1,89 @@
 # RuleGuard
 
-**Author:** [Isreal Oyarinde](https://github.com/Primus-Izzy)
+Manage Google Sheets data validation in one place: see every rule on a sheet, reuse rules as templates, build dependent (cascading) dropdowns, and audit cells that break their rules.
 
-## 1. Summary
+**Author:** [Isreal Oyarinde](https://github.com/Primus-Izzy) · **Repository:** https://github.com/Primus-Izzy/RuleGuard · **Website:** https://primus-izzy.github.io/RuleGuard/
 
-RuleGuard is a Google Sheets add-on that provides a centralized and powerful way to manage data validation rules. It allows users to create, manage, and apply reusable data validation templates, enforce cascading validation rules, and audit the validation status of their data. This add-on is designed for organizations and individuals who need to maintain a high level of data quality and consistency.
+## Features
 
-## 2. Core Features
+- **Rules overview**: lists every data validation rule on the current sheet, grouped into ranges (for example `E2:E500`), with a plain-language description, the help text, and whether invalid data is rejected or only flagged. Remove a rule, or clear all rules on the sheet (with confirmation). Rules on empty rows are found too.
+- **Create rules**: list of items, number range, date range or email address, for any range (`A2:A100`, `Sheet2!B2:B50` or a named range). **Use selected cells** fills a range field from your selection.
+- **Templates**: reusable rules stored in a *Validation Templates* sheet. Six starter templates (priority levels, email address, percentage 0-100, dates in the current year, status options, short text) and your own: list of items, number range, date range, text length, email address or custom formula. A custom formula can use `{cell}` for the first cell of the range it is applied to.
+- **Dependent (cascading) dropdowns**: pick a value in a parent cell and the child cell on the same row offers only the matching values, from two columns of a *Cascading Data* sheet. Child values that no longer fit are cleared. Chain pairs for three or more levels (Country > City > Department).
+- **Unique values**: list the distinct values of a range and turn them into a list rule with one click.
+- **Audit**: checks every filled cell of the current sheet against its rule (lists, ranges, numbers, dates, text, email, URL, checkboxes), including rules that only show a warning. Custom formula rules cannot be evaluated by a script and are counted as "not checked". Results appear in the sidebar, and the full report can be written to a *Validation Audit* sheet.
+- **Help** dialog with usage instructions.
 
-*   **Rules Manager:**
-    *   A centralized interface for viewing and managing all data validation rules in a spreadsheet.
-    *   Easily apply, modify, or remove data validation rules from any range.
-*   **Reusable Templates:**
-    *   Create and save data validation rules as templates.
-    *   Share templates with other users in the organization.
-*   **Cascading Validation:**
-    *   Create dependent dropdown lists where the options in one list depend on the selection in another (e.g., selecting a country filters a list of cities).
-*   **Validation Audits:**
-    *   Scan a sheet for cells that violate their data validation rules.
-    *   Generate a report of all validation errors.
+## Install
 
-## 3. Technical Stack
+**Google Workspace Marketplace:** coming soon.
 
-*   **Backend:** Google Apps Script, using the `DataValidationBuilder` class.
-*   **Frontend:** A sidebar built with HTML Service for managing rules and templates.
-*   **Data Storage:** Validation rule templates will be stored in a hidden sheet or in `PropertiesService`. For team sharing, templates can be stored in a shared Google Drive folder.
+### Try it from source
 
-## 4. Implementation Roadmap
+**(a) Without any tools**
 
-### Phase 1: Rules Manager (MVP)
-*   Implement the core functionality of viewing and managing data validation rules.
-*   Create a sidebar UI that lists all validation rules in the active sheet.
-*   Allow users to apply and remove rules from selected ranges.
+1. Create a new Google Sheets spreadsheet.
+2. Open **Extensions > Apps Script**.
+3. For each file in [`src/`](src/), create a file with the same name in the Apps Script editor and paste its contents: `Code.gs` (script file), and `sidebar.html`, `help.html` and `styles.html` (HTML files; enter the name without `.html`).
+4. Open **Project Settings**, tick **Show "appsscript.json" manifest file in editor**, then replace the contents of `appsscript.json` with [`src/appsscript.json`](src/appsscript.json).
+5. Save, then reload the spreadsheet. The RuleGuard menu appears under **Extensions**.
 
-### Phase 2: Reusable Templates
-*   Add the ability to save and load validation rules as templates.
+**(b) With clasp**
 
-### Phase 3: Cascading Validation
-*   Implement the cascading validation feature.
-*   This will likely require a combination of `onEdit` triggers and carefully structured data.
+```bash
+npm install
+npm run deploy -- login     # sign in to Google once
+npm run deploy -- setup     # creates the Apps Script project and .clasp.json
+npm run deploy -- push      # uploads src/
+```
 
-### Phase 4: Validation Audits
-*   Build the validation audit tool.
-*   The tool will scan the sheet and generate a report of all validation errors.
+Then, in the Apps Script editor (`npm run deploy -- open`), choose **Deploy > Test deployments > Install** and open a spreadsheet to try it.
 
-## 5. Market and Competition
+## Usage
 
-*   **Target Audience:** Data administrators, project managers, and anyone who is responsible for data quality.
-*   **Key Competitors:** While Google Sheets has built-in data validation features, they can be cumbersome to manage at scale. Some features of RuleGuard are available in larger tool suites.
-*   **Competitive Advantage:**
-    *   **Centralized Management:** A single place to manage all data validation rules.
-    *   **Reusability:** The ability to save and reuse validation rules as templates.
-    *   **Advanced Features:** Cascading validation is a powerful feature that is not available natively in Google Sheets.
+1. **Extensions > RuleGuard > Setup Templates** creates the *Validation Templates* sheet (six starter templates) and the *Cascading Data* sheet (example rows to replace with your own lists). Running it again never overwrites existing sheets.
+2. **Extensions > RuleGuard > Open Validation Manager** opens the sidebar on the sheet you are working on.
+3. **Rules** tab: review the rules on the current sheet; **Remove** one, or **Clear All Rules**.
+4. **Create** tab: enter a range (or click **Use selected cells**), pick a type, fill in its options and help text, then **Create Validation Rule**. Tick *Allow invalid data* to show a warning instead of rejecting input. To reuse a rule, fill in **Save as Template**.
+5. **Templates** tab: choose a template and a target range, then **Apply Template**.
+6. **Cascading** tab: put your parent/child pairs in the *Cascading Data* sheet (one pair per row, for example a country in column A and a city in column B). Enter the parent range and the child range on the same rows (for example `A2:A100` and `B2:B100`), choose the data columns, then **Create Cascading Dropdown**. Remove it later from the Rules tab.
+7. **Audit** tab: **Run Validation Audit** to list the cells that break their rule, or **Save Audit Report to a Sheet** (also **Extensions > RuleGuard > Audit Validation**) to write all of them to the *Validation Audit* sheet (rebuilt on each run; RuleGuard marks it with its title in cell A1 and refuses to overwrite an existing sheet with that name that it did not write).
+8. **Extensions > RuleGuard > Help** explains every feature and the templates sheet format.
 
-## 6. Go-To-Market Strategy
+## Permissions
 
-*   **Positioning:** "Take control of your data with powerful validation rules."
-*   **Distribution:** Publish on the Google Workspace Marketplace.
-*   **Content:** Create tutorials on how to use data validation to improve data quality.
+| Scope | Why |
+|---|---|
+| `https://www.googleapis.com/auth/spreadsheets.currentonly` | Read and change data validation rules, create the *Validation Templates*, *Cascading Data* and *Validation Audit* sheets, and read cell values for the audit, in the spreadsheet where you use the add-on only. |
+| `https://www.googleapis.com/auth/script.container.ui` | Show the RuleGuard menu, the sidebar, the Help dialog and confirmation messages inside Google Sheets. |
 
-## 7. Technical Feasibility and Quotas
+## Privacy
 
-*   The application is technically feasible using Google Apps Script.
-*   **Quotas to consider:**
-    *   There are no major quota limitations for this type of add-on.
-*   **Important Considerations:**
-    *   Cascading validation can be complex to implement and may have performance implications for large datasets.
+RuleGuard reads and writes only the spreadsheet you use it in, and all data stays there, in your Google account. For dependent dropdowns it stores their settings (which ranges and data columns are linked) in the spreadsheet's document properties and adds named ranges called `RuleGuard_Parent_N` / `RuleGuard_Child_N`, so the dropdowns follow the cells when rows are inserted. It also stores the last template ID number there. RuleGuard does not call any external service and does not collect, send or share any data.
+
+## Development
+
+```bash
+npm install
+npm test          # static checks, runtime smoke tests and unit tests (node:test)
+npm run test:ui   # renders the sidebar and Help dialog in headless Chromium (needs: npx playwright install chromium)
+npm run check     # readable static-check report
+```
+
+Layout:
+
+- `src/` - the add-on: `Code.gs` (server, including the `onEdit` trigger for dependent dropdowns), `sidebar.html`, `help.html`, `styles.html` (shared CSS), `appsscript.json`
+- `test/` - unit tests (`ruleguard.test.mjs`) plus the generic static and smoke tests
+- `test-ui/` - browser test for the sidebar and dialog
+- `tools/` - static checker, Apps Script mock runtime, UI harness and clasp deploy helper
+- `specs/` - original design notes (they describe a larger product than this add-on implements)
+
+See [TESTING.md](TESTING.md) for the test report and [CHANGELOG.md](CHANGELOG.md) for changes.
+
+## Contributing
+
+Issues and pull requests are welcome on GitHub: https://github.com/Primus-Izzy/RuleGuard. Please run `npm test` and `npm run test:ui` before opening a pull request.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

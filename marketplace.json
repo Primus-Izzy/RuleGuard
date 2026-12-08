@@ -1,0 +1,82 @@
+{
+  "name": "RuleGuard",
+  "tagline": "Manage, reuse and audit data validation rules in Google Sheets",
+  "shortDescription": "See every data validation rule on a sheet, reuse rules as templates, build dependent dropdowns, and find cells that break their rules.",
+  "description": "RuleGuard gives Google Sheets data validation a control panel. The sidebar lists every rule on the current sheet, grouped into ranges, with a plain-language description and whether invalid data is rejected or only flagged. Remove single rules or clear all rules on a sheet.\n\nCreate list, number range, date range and email rules for any range, or save rules as templates in a Validation Templates sheet. Six starter templates are included, and templates can also check text length or use a custom formula.\n\nBuild dependent (cascading) dropdowns from two columns of a Cascading Data sheet: choose a country and the city cell on the same row offers only that country's cities. Child values that no longer fit are cleared automatically, and pairs can be chained for three or more levels.\n\nThe audit checks every filled cell of a sheet against its rule, including rules that only show a warning, and lists the cells that break them. The full report can be written to a Validation Audit sheet.\n\nRuleGuard only works with the spreadsheet you open it in. Your data stays in that spreadsheet and is never sent anywhere.",
+  "category": "Utilities",
+  "features": [
+    "List every data validation rule on a sheet, grouped into ranges",
+    "Create list, number range, date range and email rules",
+    "Reusable templates, including text length and custom formula rules",
+    "Dependent (cascading) dropdowns that update when the parent value changes",
+    "Multi-level dropdown chains such as Country > City > Department",
+    "Audit that finds cells breaking their rules, with a report sheet",
+    "Unique values of a range turned into a dropdown list in one click",
+    "Remove a rule or clear all rules on a sheet, with confirmation",
+    "Use selected cells to fill range fields",
+    "Setup and the audit report never overwrite a sheet that already holds your data"
+  ],
+  "howToUse": [
+    "Open a spreadsheet and choose Extensions > RuleGuard > Setup Templates.",
+    "Choose Extensions > RuleGuard > Open Validation Manager to open the sidebar.",
+    "Review the current sheet's rules on the Rules tab.",
+    "Create a rule or save a template on the Create tab, and apply templates on the Templates tab.",
+    "Put parent/child pairs in the Cascading Data sheet and create a dependent dropdown on the Cascading tab.",
+    "Run the audit on the Audit tab, or choose Extensions > RuleGuard > Audit Validation for a report sheet."
+  ],
+  "scopes": [
+    {
+      "scope": "https://www.googleapis.com/auth/script.container.ui",
+      "why": "Shows the RuleGuard menu, the Validation Manager sidebar, the Help dialog and confirmation messages inside Google Sheets."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/spreadsheets.currentonly",
+      "why": "Reads and changes data validation rules, reads cell values for the audit, and creates the Validation Templates, Cascading Data and Validation Audit sheets in the spreadsheet where the add-on is used. It cannot access any other file."
+    }
+  ],
+  "dataUse": [
+    "RuleGuard reads and writes only the spreadsheet in which you use it.",
+    "Validation rules, templates, dropdown lists and audit reports are stored in that spreadsheet in your Google account.",
+    "Dependent dropdown settings and the last template ID number are stored in the spreadsheet's document properties; named ranges called RuleGuard_Parent_N and RuleGuard_Child_N mark the linked cells.",
+    "No data leaves Google: RuleGuard does not call any external service and does not collect analytics."
+  ],
+  "externalServices": [],
+  "keywords": [
+    "data validation",
+    "dropdown",
+    "dependent dropdown",
+    "cascading dropdown",
+    "validation rules",
+    "data quality",
+    "audit",
+    "templates",
+    "drop-down list",
+    "Google Sheets add-on"
+  ],
+  "screenshot": {
+    "open": "openSidebar",
+    "setup": [
+      {
+        "fn": "createSimpleValidation",
+        "args": [
+          "Sheet1!E2:E11",
+          "list",
+          {
+            "values": "Active,Pending,Inactive"
+          }
+        ]
+      },
+      {
+        "fn": "createSimpleValidation",
+        "args": [
+          "Sheet1!D2:D11",
+          "number",
+          {
+            "min": 0,
+            "max": 5000
+          }
+        ]
+      }
+    ]
+  }
+}

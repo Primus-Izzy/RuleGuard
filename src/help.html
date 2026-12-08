@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <base target="_top">
+    <?!= include('styles'); ?>
+</head>
+<body class="help">
+    <div class="section">
+        <h3>Getting started</h3>
+        <ol>
+            <li>Choose <strong>Extensions &gt; RuleGuard &gt; Setup Templates</strong>. RuleGuard adds a <em>Validation Templates</em>
+                sheet with six ready-to-use templates and a <em>Cascading Data</em> sheet with example lists for dependent dropdowns.
+                Running it again never overwrites existing sheets.</li>
+            <li>Choose <strong>Extensions &gt; RuleGuard &gt; Open Validation Manager</strong> to open the sidebar.</li>
+        </ol>
+        <p>Ranges use A1 notation, for example <code>A2:A100</code> on the current sheet or <code>Sheet2!B2:B50</code>.
+            Click <strong>Use selected cells</strong> to fill a range field from your selection.</p>
+    </div>
+
+    <div class="section">
+        <h3>The sidebar</h3>
+        <ul>
+            <li><strong>Rules</strong>: every validation rule on the current sheet, grouped by range, with its criteria, help text and
+                whether invalid data is rejected or only flagged. Remove a rule, or clear all rules on the sheet.</li>
+            <li><strong>Templates</strong>: reusable rules from the <em>Validation Templates</em> sheet. Pick one and a range, then
+                <strong>Apply Template</strong>.</li>
+            <li><strong>Create</strong>: add a list, number range, date range or email rule to a range, or save a rule as a template
+                (list, number range, date range, text length, email address or custom formula).</li>
+            <li><strong>Cascading</strong>: dependent dropdowns (see below) and a tool that lists the unique values of a range,
+                which you can turn into a list rule with one click.</li>
+            <li><strong>Audit</strong>: checks every filled cell of the current sheet against its rule and lists the cells that break it.
+                <strong>Save Audit Report to a Sheet</strong> writes all violations to the <em>Validation Audit</em> sheet
+                (also available as <strong>Extensions &gt; RuleGuard &gt; Audit Validation</strong>).</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h3>Dependent (cascading) dropdowns</h3>
+        <p>Put your lists in the <em>Cascading Data</em> sheet, one row per pair: a parent value in one column and a child value in
+            another (for example Countries in column A and Cities in column B). Replace the example rows with your own.</p>
+        <ol>
+            <li>On the <strong>Cascading</strong> tab enter a parent range and a child range on the same rows, for example
+                <code>A2:A100</code> and <code>B2:B100</code>.</li>
+            <li>Choose which data columns hold the parent and child lists, then click <strong>Create Cascading Dropdown</strong>.</li>
+        </ol>
+        <p>The parent cells get a dropdown of parent values. When you pick a parent value, the child cell on the same row offers only
+            the matching child values, and a child value that no longer fits is cleared. To chain three or more levels, create one
+            dependent dropdown per pair (for example Country &rarr; City, then City &rarr; District).
+            Remove a dependent dropdown from the Rules tab.</p>
+    </div>
+
+    <div class="section">
+        <h3>Templates sheet format</h3>
+        <ul>
+            <li><strong>List of items</strong>: <code>Low,Medium,High</code></li>
+            <li><strong>Number range</strong> and <strong>text length</strong>: <code>min,max</code>, for example <code>0,100</code></li>
+            <li><strong>Date range</strong>: <code>2025-01-01,2025-12-31</code></li>
+            <li><strong>Email address</strong>: no values needed</li>
+            <li><strong>Custom formula</strong>: a formula that must be TRUE, where <code>{cell}</code> stands for the first cell of the
+                range you apply it to, for example <code>=ISNUMBER({cell})</code></li>
+        </ul>
+        <p>Google Sheets shows a rule's help text when a cell is selected and when invalid input is rejected.</p>
+    </div>
+
+    <div class="section">
+        <h3>Good to know</h3>
+        <ul>
+            <li>The audit cannot evaluate custom formula rules; it counts them as "not checked".</li>
+            <li><strong>Clear All Rules</strong> removes every rule on the current sheet, including dependent dropdowns, after you confirm.</li>
+            <li>All data stays in this spreadsheet; RuleGuard does not send it anywhere.</li>
+        </ul>
+    </div>
+
+    <button class="btn" onclick="closeDialog()">Close</button>
+
+    <script>
+        function closeDialog() {
+            google.script.host.close();
+        }
+    </script>
+</body>
+</html>
